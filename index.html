@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="MODUCRYPT — simulasi Caesar Cipher dengan aritmetika modular untuk huruf dan angka.">
+  <title>MODUCRYPT — Caesar Cipher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="MODUCRYPT beranda">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">MODUCRYPT<span class="brand-dot">.</span><small>MODULAR CIPHER STUDIO</small></span>
+    </a>
+    <span class="topbar-tag"><span class="live-dot"></span> INTERACTIVE LEARNING TOOL</span>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="intro">
+      <div class="eyebrow"><span></span> MATEMATIKA DISKRIT · ARITMETIKA MODULAR</div>
+      <h1>Ubah data menjadi<br><span>kode rahasia.</span></h1>
+      <p class="intro-copy">Pelajari cara kerja <strong>Caesar Cipher</strong> melalui pergeseran huruf dan angka menggunakan konsep modulo.</p>
+      <div class="intro-meta"><span>01 / ENKRIPSI</span><i></i><span>02 / DEKRIPSI</span><i></i><span>MOD 26 &amp; MOD 10</span></div>
+    </section>
+
+    <section class="workspace" aria-label="Simulator Caesar Cipher">
+      <div class="workspace-top"><div><span class="section-kicker">CIPHER WORKSPACE</span><h2>Mulai simulasi</h2></div><span class="workspace-index">MC—01</span></div>
+      <div class="mode-switch" role="group" aria-label="Pilih proses">
+        <button class="mode-option active" id="encryptMode" type="button" aria-pressed="true"><span class="mode-symbol">↗</span><span><strong>Enkripsi</strong><small>Ubah data menjadi kode</small></span><span class="mode-arrow">↗</span></button>
+        <button class="mode-option" id="decryptMode" type="button" aria-pressed="false"><span class="mode-symbol">↙</span><span><strong>Dekripsi</strong><small>Kembalikan kode ke data</small></span><span class="mode-arrow">↙</span></button>
+      </div>
+
+      <section class="mode-panel" id="encryptPanel">
+        <div class="panel-heading"><div><span class="step">01</span><div><h3>Masukkan data</h3><p>Isi nama dan tanggal lahir yang ingin dienkripsi.</p></div></div><button class="sample-button" id="encryptSample" type="button"><span>＋</span> CONTOH</button></div>
+        <form id="encryptForm" novalidate>
+          <div class="field-grid">
+            <div class="field"><label for="encryptName">NAMA</label><input id="encryptName" type="text" placeholder="Contoh: ANDI" autocomplete="off"><small>Gunakan huruf alfabet A–Z.</small></div>
+            <div class="field"><label for="encryptDate">TANGGAL LAHIR</label><input id="encryptDate" type="text" inputmode="numeric" placeholder="DD-MM-YYYY" maxlength="10" autocomplete="off"><small>Format tanggal-bulan-tahun.</small></div>
+          </div>
+          <div class="key-field">
+            <div class="key-heading"><div><label for="encryptShift">KUNCI PERGESERAN</label><p>Atur jumlah langkah pergeseran karakter.</p></div><output id="encryptShiftValue" for="encryptShift">5</output></div>
+            <div class="key-picker"><button class="key-step" type="button" data-key-for="encryptShift" data-step="-1" aria-label="Kurangi kunci">−</button><input id="encryptShift" class="key-range" type="range" min="1" max="25" step="1" value="5" aria-label="Pilih kunci pergeseran enkripsi"><button class="key-step" type="button" data-key-for="encryptShift" data-step="1" aria-label="Tambah kunci">＋</button></div>
+            <div class="key-scale"><span>01</span><span>25</span></div>
+          </div>
+          <button class="primary" type="submit"><span>Proses enkripsi</span><b>→</b></button>
+          <p class="error" id="encryptError" role="alert" aria-live="polite"></p>
+        </form>
+        <section class="results" id="encryptResults" hidden aria-live="polite">
+          <div class="result-head"><div><span class="step inverse">02</span><div><h3>Hasil enkripsi</h3><p>Data berhasil diubah menjadi ciphertext.</p></div></div><span class="status">SELESAI</span></div>
+          <div class="result-row"><div><span class="result-label">NAMA TERENKRIPSI</span><strong id="encryptOutputName">—</strong></div><button class="copy" type="button" data-copy="encryptOutputName">SALIN ↗</button></div>
+          <div class="result-row"><div><span class="result-label">TANGGAL TERENKRIPSI</span><strong id="encryptOutputDate">—</strong></div><button class="copy" type="button" data-copy="encryptOutputDate">SALIN ↗</button></div>
+        </section>
+      </section>
+
+      <section class="mode-panel" id="decryptPanel" hidden>
+        <div class="panel-heading"><div><span class="step">01</span><div><h3>Masukkan kode</h3><p>Isi ciphertext yang ingin dikembalikan ke data awal.</p></div></div><button class="sample-button" id="decryptSample" type="button"><span>＋</span> CONTOH</button></div>
+        <form id="decryptForm" novalidate>
+          <div class="field-grid">
+            <div class="field"><label for="decryptName">NAMA TERENKRIPSI</label><input id="decryptName" type="text" placeholder="Contoh: FSIN" autocomplete="off"><small>Masukkan ciphertext nama.</small></div>
+            <div class="field"><label for="decryptDate">TANGGAL TERENKRIPSI</label><input id="decryptDate" type="text" inputmode="numeric" placeholder="DD-MM-YYYY" maxlength="10" autocomplete="off"><small>Format DD-MM-YYYY.</small></div>
+          </div>
+          <div class="key-field">
+            <div class="key-heading"><div><label for="decryptShift">KUNCI PERGESERAN</label><p>Gunakan kunci yang sama saat enkripsi.</p></div><output id="decryptShiftValue" for="decryptShift">5</output></div>
+            <div class="key-picker"><button class="key-step" type="button" data-key-for="decryptShift" data-step="-1" aria-label="Kurangi kunci">−</button><input id="decryptShift" class="key-range" type="range" min="1" max="25" step="1" value="5" aria-label="Pilih kunci pergeseran dekripsi"><button class="key-step" type="button" data-key-for="decryptShift" data-step="1" aria-label="Tambah kunci">＋</button></div>
+            <div class="key-scale"><span>01</span><span>25</span></div>
+          </div>
+          <button class="primary" type="submit"><span>Proses dekripsi</span><b>→</b></button>
+          <p class="error" id="decryptError" role="alert" aria-live="polite"></p>
+        </form>
+        <section class="results" id="decryptResults" hidden aria-live="polite">
+          <div class="result-head"><div><span class="step inverse">02</span><div><h3>Hasil dekripsi</h3><p>Data awal berhasil dikembalikan.</p></div></div><span class="status">SELESAI</span></div>
+          <div class="result-row"><div><span class="result-label">NAMA ASLI</span><strong id="decryptOutputName">—</strong></div><button class="copy" type="button" data-copy="decryptOutputName">SALIN ↗</button></div>
+          <div class="result-row"><div><span class="result-label">TANGGAL ASLI</span><strong id="decryptOutputDate">—</strong></div><button class="copy" type="button" data-copy="decryptOutputDate">SALIN ↗</button></div>
+        </section>
+      </section>
+      <div class="workspace-foot"><span>MODUCRYPT / SIMULATOR</span><span>KEY RANGE: 1—25</span></div>
+    </section>
+
+    <section class="concepts" aria-label="Konsep aritmetika modular">
+      <div class="concept-intro"><span class="section-kicker">THE LOGIC BEHIND IT</span><h2>Dua jenis modulo.<br>Satu prinsip pergeseran.</h2></div>
+      <div class="concept-card"><span class="concept-number">A / Z</span><h3>Modulo 26</h3><p>Setiap huruf dipetakan ke angka 0–25. Digunakan untuk menggeser alfabet.</p><code>E(x) = (x + k) mod 26</code></div>
+      <div class="concept-card"><span class="concept-number">0 / 9</span><h3>Modulo 10</h3><p>Setiap digit dipetakan ke angka 0–9. Digunakan untuk menggeser tanggal.</p><code>E(n) = (n + k) mod 10</code></div>
+    </section>
+
+    <aside class="notice"><span class="notice-mark">i</span><p><strong>Catatan pembelajaran</strong> — Caesar Cipher merupakan metode klasik untuk memahami kriptografi dan aritmetika modular. Metode ini ditujukan untuk demonstrasi konsep, bukan untuk melindungi data pribadi sungguhan.</p></aside>
+  </main>
+
+  <footer class="footer"><span>MODUCRYPT<span class="brand-dot">.</span></span><span>BUILT FOR DISCRETE MATHEMATICS</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
